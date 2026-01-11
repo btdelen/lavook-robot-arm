@@ -1,0 +1,9 @@
+customtkinter
+pyserial
+Pillow
+opencv-python
+SpeechRecognition
+google-generativeai
+torch
+ultralytics
+pyaudio
