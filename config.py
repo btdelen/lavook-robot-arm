@@ -63,20 +63,38 @@ If the user requests physical action, return ONLY JSON. If the user is chatting,
 # ============================================================================
 #                           COLOR DEFINITIONS
 # ============================================================================
-# UI color codes in HEX format (#RRGGBB)
+# Industrial Night-Mode Palette with KUKA Orange accent (non-neon)
 
-# Primary Colors
-COLOR_BG = "#1a1a1a"            # Background color (dark gray/black)
-COLOR_ACCENT = "#00E5FF"        # Accent color (neon cyan)
-COLOR_ACCENT_HOVER = "#00B8D4"  # Hover accent color (slightly darker)
-COLOR_TEXT = "#FFFFFF"          # Primary text color (white)
-COLOR_TEXT_SUB = "#A0A0A0"      # Secondary text color (gray)
-COLOR_BORDER = "#333333"        # Border color (dark gray)
+# Layered Night-Mode Surfaces
+COLOR_BG = "#0F1115"            # Main window canvas (deep matte charcoal)
+COLOR_SURFACE = "#161920"       # Top bar, sidebar, primary panels
+COLOR_CARD = "#1D212B"          # Elevated cards, slider rows, controls
+COLOR_CARD_HOVER = "#252B37"    # Subtle hover fill for dark surfaces
+COLOR_INPUT = "#12151B"         # Inputs, dropdowns, terminal canvas
+COLOR_BORDER = "#2B313F"        # Hairline structural border
+COLOR_BORDER_LIGHT = "#3A4254"  # Subtle highlight border
 
-# Status Colors
-COLOR_SUCCESS = "#00E676"       # Success (green)
-COLOR_WARNING = "#FFEA00"       # Warning (yellow)
-COLOR_DANGER = "#FF1744"        # Danger/Error (red)
+# KUKA Industrial Orange Accent
+COLOR_ACCENT = "#F26522"        # KUKA Industrial Orange
+COLOR_ACCENT_HOVER = "#D9561A"  # Burnt orange hover
+COLOR_ACCENT_MUTED = "#352116"  # Soft tinted badge background
+COLOR_ACCENT_TEXT = "#F4844E"   # Readable warm orange text on dark bg
+
+# Typography Hierarchy
+COLOR_TEXT = "#ECEEF2"          # Primary off-white text
+COLOR_TEXT_SUB = "#8E96A4"      # Secondary muted slate text
+COLOR_TEXT_DIM = "#5B6270"      # Timestamps, captions, grid ticks
+
+# Muted Industrial Status Colors
+COLOR_SUCCESS = "#3E9E66"       # Matte emerald
+COLOR_SUCCESS_BG = "#162A1F"
+COLOR_WARNING = "#D49B2A"       # Matte amber
+COLOR_WARNING_BG = "#2B2214"
+COLOR_DANGER = "#C93B3B"        # Matte industrial crimson
+COLOR_DANGER_HOVER = "#A82E2E"
+COLOR_DANGER_BG = "#2D1618"
+COLOR_INFO = "#5B8EC9"          # Matte steel blue
+COLOR_INFO_BG = "#172334"
 
 # ============================================================================
 #                         TERMINAL COLOR DEFINITIONS
@@ -85,31 +103,59 @@ COLOR_DANGER = "#FF1744"        # Danger/Error (red)
 # [TX] = Transmitted, [RX] = Received, etc.
 
 TERM_COLORS = {
-    "[TX]": "#00E5FF",   # Transmitted command - Cyan
-    "[RX]": "#00E676",   # Received response - Green
-    "[ERR]": "#FF1744",  # Error message - Red
-    "[AI]": "#D500F9",   # AI message - Purple
-    "[SYS]": "#FFFFFF",  # System message - White
-    "[VIS]": "#FFEA00",  # Vision message - Yellow
-    "[NAV]": "#FF9100"   # Navigation message - Orange
+    "[TX]": "#F26522",   # Transmitted command - KUKA Orange
+    "[RX]": "#4FB477",   # Received response - Soft Emerald
+    "[ERR]": "#E05A5A",  # Error message - Soft Crimson
+    "[AI]": "#A385E0",   # AI message - Muted Lavender
+    "[SYS]": "#CFD4DC",  # System message - Soft Gray
+    "[VIS]": "#D9A74A",  # Vision message - Warm Amber
+    "[NAV]": "#6BA3D6",  # Navigation message - Steel Blue
+    "TIME": "#5B6270"    # Timestamp - Dim Slate
 }
 
 # ============================================================================
 #                           FONT DEFINITIONS
 # ============================================================================
-# Tuple format: (font_name, size, style)
-# style is optional: "bold", "italic"
+import sys as _sys
 
-FONT_MONO = ("Consolas", 11)              # Monospace font for terminal
-FONT_HEADER = ("Roboto", 20, "bold")      # Header font
-FONT_SUBHEADER = ("Roboto", 14, "bold")   # Subheader font
+if _sys.platform == "darwin":
+    _UI_FONT = "Helvetica Neue"
+    _MONO_FONT = "Menlo"
+elif _sys.platform == "win32":
+    _UI_FONT = "Segoe UI"
+    _MONO_FONT = "Consolas"
+else:
+    _UI_FONT = "DejaVu Sans"
+    _MONO_FONT = "DejaVu Sans Mono"
+
+FONT_UI = _UI_FONT
+FONT_MONO_FAMILY = _MONO_FONT
+FONT_MONO = (_MONO_FONT, 11)
+FONT_HEADER = (_UI_FONT, 20, "bold")
+FONT_SUBHEADER = (_UI_FONT, 13, "bold")
+FONT_SECTION = (_UI_FONT, 11, "bold")
+FONT_BODY = (_UI_FONT, 12)
+FONT_SMALL = (_UI_FONT, 10)
 
 # ============================================================================
 #                         APPLICATION SETTINGS
 # ============================================================================
 
-APP_TITLE = "L.A.V.O.O.K. CONTROLLER"  # Window title
-APP_GEOMETRY = "1400x900"               # Window size (width x height)
+APP_TITLE = "L.A.V.O.O.K. // ROBOTIC CONTROL SUITE"  # Window title
+APP_SUBTITLE = "LANGUAGE-ASSISTED VISION & OBJECT ORIENTED KINEMATICS"
+APP_GEOMETRY = "1440x920"                             # Window size (width x height)
+DEFAULT_DOF_MODE = "4-DOF"                            # "4-DOF" (active) or "6-DOF" (upgrade-ready)
+
+# ============================================================================
+#                           JOINT PRESETS
+# ============================================================================
+# (Base, Shoulder, Elbow, WristPitch, WristRoll, WristYaw, Gripper)
+JOINT_PRESETS = {
+    "Home":  (90, 150, 120, 60, 90, 90, 0),
+    "Ready": (90, 110, 90, 90, 90, 90, 45),
+    "Pick":  (90, 65, 135, 115, 90, 90, 120),
+    "Rest":  (90, 170, 155, 35, 90, 90, 0),
+}
 
 # ============================================================================
 #                           GRBL COMMANDS
